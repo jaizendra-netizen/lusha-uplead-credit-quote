@@ -1,0 +1,22 @@
+#!/usr/bin/env lua
+-- usage: lusha-uplead-credit-quote --contacts N [--phones N] [--found 0.8] [--searched N] [--months N] [--billing annual|monthly] [--api]
+local dir = (arg[0]:match("^(.*)/bin/[^/]*$") or ".")
+package.path = dir .. "/src/?.lua;" .. package.path
+local q = require("lusha_uplead_credit_quote")
+
+local job = {}
+local i = 1
+local numeric = { contacts = true, phones = true, found = true, searched = true, months = true }
+while i <= #arg do
+  local a = arg[i]
+  local key = a:match("^%-%-(%a+)$")
+  if key == "api" then job.need_api = true
+  elseif key == "billing" then job.billing = arg[i + 1]; i = i + 1
+  elseif key and numeric[key] then job[key] = tonumber(arg[i + 1]); i = i + 1
+  else io.stderr:write("unknown argument: " .. a .. "\n"); os.exit(2) end
+  i = i + 1
+end
+if not job.contacts then io.stderr:write("need --contacts N\n"); os.exit(2) end
+local res, err = q.quote(job)
+if not res then io.stderr:write("error: " .. err .. "\n"); os.exit(2) end
+print(q.render(res))
