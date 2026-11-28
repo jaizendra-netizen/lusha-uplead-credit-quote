@@ -1,0 +1,10 @@
+{
+  "name": "lusha-uplead-credit-quote",
+  "description": "Lua CLI: credits, plan cost and API calls to enrich a contact list on Lusha or UpLead, from the published rules on the OneGTMLab comparison page.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
